@@ -75,16 +75,18 @@ Then recreate the venv with `--system-site-packages` so it can access the system
    systemctl --user enable --now openrazer-daemon
    ```
 
-3. If it fails to start, check that you're in the `plugdev` group:
+3. If it fails to start, check that you're in the OpenRazer device group. The name
+   is distro-dependent: `openrazer` on Arch, `plugdev` on Debian/Ubuntu/Fedora. The
+   daemon log says which one it wants.
 
    ```bash
    groups
    ```
 
-   If `plugdev` is missing:
+   If it's missing:
 
    ```bash
-   sudo gpasswd -a $USER plugdev
+   sudo gpasswd -a $USER openrazer   # Arch; use plugdev on Debian/Ubuntu/Fedora
    ```
 
    Then log out and back in (or reboot).

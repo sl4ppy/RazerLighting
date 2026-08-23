@@ -30,11 +30,13 @@ Per-key RGB control for Razer laptop keyboards on Linux — 28 procedural effect
 - Linux with a working **[OpenRazer](https://openrazer.github.io/)** install (daemon + DKMS kernel modules)
 - A Razer keyboard with per-key RGB (Razer Blade laptops, BlackWidow, Huntsman, Cynosa Chroma, etc.)
 - Python **3.10+** with `python3-venv`
-- Your user account in the `plugdev` group
+- Your user account in the OpenRazer device group (`plugdev` on Debian/Ubuntu/Fedora, `openrazer` on Arch)
 
 ## 1. Install OpenRazer
 
-Pick the path for your distro. After install, **log out and back in** so the `plugdev` group membership and udev rules take effect.
+Pick the path for your distro. After install, **log out and back in** so the group membership and udev rules take effect.
+
+> **Note:** the group that owns the Razer device nodes is distro-dependent. Upstream OpenRazer's udev rules use `plugdev`, but the Arch package patches them to `openrazer`. Using the wrong one leaves the daemon running but unable to see the keyboard.
 
 **Ubuntu / Debian / Pop!_OS:**
 ```bash
@@ -54,7 +56,7 @@ sudo gpasswd -a $USER plugdev
 **Arch:**
 ```bash
 sudo pacman -S openrazer-daemon openrazer-driver-dkms python-openrazer
-sudo gpasswd -a $USER plugdev
+sudo gpasswd -a $USER openrazer
 ```
 
 ### Verify OpenRazer sees your keyboard

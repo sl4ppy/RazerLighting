@@ -36,10 +36,11 @@ For Arch:
 sudo pacman -S openrazer-daemon openrazer-driver-dkms python-openrazer
 ```
 
-After installing, add your user to the `plugdev` group and reboot:
+After installing, add your user to the OpenRazer device group and reboot. On Arch
+that group is `openrazer`; on Debian/Ubuntu/Fedora it is `plugdev`:
 
 ```bash
-sudo gpasswd -a $USER plugdev
+sudo gpasswd -a $USER openrazer   # Arch; use plugdev on Debian/Ubuntu/Fedora
 reboot
 ```
 
